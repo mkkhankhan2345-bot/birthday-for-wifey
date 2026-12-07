@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Miss Gullana 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg,#ffe0ef,#f6c5df,#e8c9ff);
+    color: #823b67;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.screen.active {
+    display: flex;
+    animation: fade .8s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 23px;
+    background: rgba(255,255,255,.66);
+    border: 1px solid white;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px #bd619b30;
+    backdrop-filter: blur(15px);
+}
+
+h1 {
+    font-size: clamp(29px,8vw,43px);
+    color: #d34e91;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 25px;
+    color: #c34b89;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 2;
+    margin: 18px 0;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 10px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    margin: 8px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#e65b9e,#f49bc9);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #df65a644;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.pin {
+    width: 190px;
+    padding: 15px;
+    border: 2px solid #ed9bc6;
+    background: #fff5fa;
+    color: #b54c83;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 23px;
+    letter-spacing: 10px;
+    margin: 15px;
+    outline: none;
+}
+
+.small {
+    font-size: 13px;
+    opacity: .75;
+}
+
+.poetry {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 2.1;
+    color: #9d487b;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 10%;
+    background: #dc599c;
+    z-index: 30;
+    transition: .3s;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    bottom: -30px;
+    animation: rise 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.cake {
+    font-size: 110px;
+    cursor: pointer;
+    transition: .5s;
+    display: inline-block;
+}
+
+.cake.cut {
+    transform: scale(.85) rotate(-8deg);
+    filter: drop-shadow(0 0 18px #ff69b4);
+}
+
+.final {
+    color: #d44b91;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+@media(max-width:480px) {
+    .card { padding: 28px 18px; }
+    p { font-size: 15px; }
+    .poetry { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="progress" id="progress"></div>
+
+<!-- PAGE 1: PIN -->
+<section class="screen active" id="page1">
+<div class="card">
+    <div class="emoji">🎀</div>
+    <h1>Something Special</h1>
+    <p>A little birthday surprise has been made for someone special.</p>
+    <h2>Miss Gullana 💗</h2>
+    <p>Enter your secret PIN to unlock your surprise.</p>
+
+    <input class="pin" id="pin" type="password"
+    maxlength="4" placeholder="••••"
+    inputmode="numeric">
+
+    <br>
+    <button onclick="unlock()">Unlock My Surprise 💌</button>
+    <p class="small" id="error"></p>
+    <p class="small">A little surprise, made with love 🌷</p>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="screen" id="page2">
+<div class="card">
+    <div class="emoji">🌸</div>
+    <h1>Happy Birthday!</h1>
+    <h2>Dear Miss Gullana</h2>
+    <p>
+    Today is not just another day.
+    Today is a beautiful day to celebrate someone
+    whose presence makes the world a little brighter.
+    </p>
+    <p>Wishing you endless happiness and beautiful memories! 💗</p>
+    <button onclick="next()">Open Your Letter 💌</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="screen" id="page3">
+<div class="card">
+    <div class="emoji">💌</div>
+    <h1>A Little Letter</h1>
+    <p>
+    Dear Miss Gullana,
+    <br><br>
+    May your birthday bring you all the happiness
+    your heart can hold. May every new day bring
+    beautiful opportunities, peaceful moments,
+    and countless reasons to smile.
+    <br><br>
+    You deserve a day as lovely as the wishes
+    being sent your way.
+    </p>
+    <button onclick="next()">Next Surprise 🌷</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="screen" id="page4">
+<div class="card">
+    <div class="emoji">👀</div>
+    <h1>Your Beautiful Eyes</h1>
+    <div class="poetry">
+    Some beauty needs no words,<br>
+    Some magic needs no explanation.<br><br>
+
+    There is a special kind of charm<br>
+    in the beauty of your eyes,<br>
+    Like little stars in a quiet sky,<br>
+    Like dreams that never say goodbye. ✨
+    </div>
+    <button onclick="next()">Keep Reading 💗</button>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="screen" id="page5">
+<div class="card">
+    <div class="emoji">🥰</div>
+    <h1>Your Sweet Smile</h1>
+    <div class="poetry">
+    Your smile is a little sunshine,<br>
+    That makes an ordinary day shine.<br><br>
+
+    Those adorable chubby cheeks,<br>
+    Have a charm that poetry seeks.<br><br>
+
+    A little sweetness, a little grace,<br>
+    And a lovely smile upon your face. 🎀
+    </div>
+    <button onclick="next()">One More Page 🌸</button>
+</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="screen" id="page6">
+<div class="card">
+    <div class="emoji">🦋</div>
+    <h1>Your Beauty</h1>
+    <div class="poetry">
+    Beauty is more than what eyes can see,<br>
+    It's the kindness and personality.<br><br>
+
+    Like a flower in the morning light,<br>
+    You bring a little joy and delight.<br><br>
+
+    Stay just the way you are,<br>
+    A lovely soul, a shining star. 💕
+    </div>
+    <button onclick="next()">Next Chapter ✨</button>
+</div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="screen" id="page7">
+<div class="card">
+    <div class="emoji">🌙</div>
+    <h1>A Birthday Wish</h1>
+    <div class="poetry">
+    May the moonlight bless your nights,<br>
+    May your days be filled with lights.<br><br>
+
+    May every dream find its way,<br>
+    May happiness visit you every day.<br><br>
+
+    May you find success in all you do,<br>
+    And may life be beautiful for you. 🌷
+    </div>
+    <button onclick="next()">Let's Celebrate! 🎉</button>
+</div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="screen" id="page8">
+<div class="card">
+    <div class="emoji">🎆</div>
+    <h1>It's Celebration Time!</h1>
+    <p>
+    The sky is full of little stars,
+    but tonight the celebration is all yours!
+    </p>
+    <div style="font-size:45px">🎇 ✨ 🎆</div>
+    <p>Tap below for your special fireworks!</p>
+    <button onclick="fireworkShow()">Launch Fireworks 🎆</button>
+    <br>
+    <button onclick="next()">Let's Cut the Cake 🎂</button>
+</div>
+</section>
+
+<!-- PAGE 9 -->
+<section class="screen" id="page9">
+<div class="card">
+    <div class="emoji">🎂</div>
+    <h1>Birthday Cake Time!</h1>
+    <p>Miss Gullana, this cake is specially for you! 💗</p>
+
+    <div class="cake" id="cake" onclick="cutCake()">🎂</div>
+
+    <p id="cakeMessage">
+    Make a wish and tap the cake to cut it! ✨
+    </p>
+
+    <button onclick="cutCake()">🔪 Cut The Cake</button>
+    <button onclick="next()">Final Surprise 💝</button>
+</div>
+</section>
+
+<!-- PAGE 10 -->
+<section class="screen" id="page10">
+<div class="card">
+    <div class="emoji">💝</div>
+    <h1>Once Again...</h1>
+    <h2>Happy Birthday Miss Gullana!</h2>
+
+    <div class="poetry">
+    May your life be a garden of flowers,<br>
+    Filled with beautiful moments and happy hours.<br><br>
+
+    May every sunrise bring you a smile,<br>
+    And may your dreams travel every mile.<br><br>
+
+    May your heart always find its way,<br>
+    To happiness, love and brighter days. 💗
+    </div>
+
+    <p class="final">
+    Stay Blessed. Stay Happy. Keep Shining! 🎀
+    </p>
+
+    <button onclick="restart()">Replay Your Surprise 🔄</button>
+</div>
+</section>
+
+<script>
+
+// Change this PIN to your own secret PIN
+const SECRET_PIN = "1234";
+
+let current = 1;
+let cakeCut = false;
+
+function unlock() {
+    const value = document.getElementById("pin").value;
+
+    if(value === SECRET_PIN) {
+        showPage(2);
+        fireworkShow();
+    } else {
+        document.getElementById("error").textContent =
+        "Oops! Wrong PIN. Try again 💗";
+    }
+}
+
+function showPage(number) {
+    document.querySelectorAll(".screen").forEach(s =>
+        s.classList.remove("active")
+    );
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    current = number;
+    document.getElementById("progress").style.width =
+        (number * 10) + "%";
+
+    window.scrollTo(0,0);
+}
+
+function next() {
+    if(current < 10) {
+        showPage(current + 1);
+    }
+}
+
+function restart() {
+    document.getElementById("pin").value = "";
+    document.getElementById("error").textContent = "";
+    showPage(1);
+}
+
+// Cake cutting
+function cutCake() {
+    if(cakeCut) return;
+
+    cakeCut = true;
+
+    document.getElementById("cake").classList.add("cut");
+    document.getElementById("cake").textContent = "🍰";
+
+    document.getElementById("cakeMessage").innerHTML =
+    "Yayyy! The cake is cut! 🎉<br>May all your wishes come true! 💗";
+
+    fireworkShow();
+}
+
+// Fireworks animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize",resize);
+resize();
+
+function burst(x,y) {
+    const colors = [
+        "#ff4fa3","#ffd700","#ffffff",
+        "#a855f7","#ff8bca","#ffb347"
+    ];
+
+    for(let i=0;i<65;i++) {
+        const angle = Math.random()*Math.PI*2;
+        const speed = Math.random()*5+1;
+
+        particles.push({
+            x:x,
+            y:y,
+            vx:Math.cos(angle)*speed,
+            vy:Math.sin(angle)*speed,
+            life:100,
+            color:colors[
+                Math.floor(Math.random()*colors.length)
+            ]
+        });
+    }
+}
+
+function fireworkShow() {
+    burst(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*.6
+    );
+
+    setTimeout(() => burst(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*.6
+    ),350);
+
+    setTimeout(() => burst(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*.6
+    ),700);
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life--;
+
+        ctx.globalAlpha = p.life/100;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life <= 0) particles.splice(i,1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// Automatic birthday fireworks
+setInterval(() => {
+    if(current === 8 || current === 10) {
+        fireworkShow();
+    }
+},2500);
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["💗","💕","🎀","🌸","✨"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize =
+        (15+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),7000);
+},650);
+
+</script>
+</body>
+</html>
+s
